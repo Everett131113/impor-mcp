@@ -1,5 +1,9 @@
 # impor-mcp
 
+[![PyPI](https://img.shields.io/pypi/v/impor-mcp.svg)](https://pypi.org/project/impor-mcp/)
+[![Python versions](https://img.shields.io/pypi/pyversions/impor-mcp.svg)](https://pypi.org/project/impor-mcp/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 > 给 AI 一个不会把你的机器跑挂的代码执行器。
 
 模型生成的代码是敌意脚本：它会长出死循环，会一次性要 5000 万个元素，会无限递归。
@@ -19,9 +23,30 @@ git clone --depth 1 https://github.com/Everett131113/impor-lang.git
 
 纯 Python，没有编译步骤，装完就能 `python Impor.py xxx.impor`。Windows 与 Linux 都已实测可用。
 
+## 装：一行 pip
+
+```bash
+pip install impor-mcp
+```
+
+包 15 KB、零第三方依赖，装完多出一个 `impor-mcp` 命令。PyPI 页面：<https://pypi.org/project/impor-mcp/>
+
 ## 30 秒挂载
 
-把 `mcp.example.json` 的内容并进客户端配置（Claude Desktop / Cursor / 其他 MCP 客户端），改掉两个路径：
+pip 装的，直接写命令名：
+
+```json
+{
+  "mcpServers": {
+    "impor": {
+      "command": "impor-mcp",
+      "env": { "IMPOR_ROOT": "<Impor 仓库根，含 impor/stability.py>" }
+    }
+  }
+}
+```
+
+从源码跑的，把 `mcp.example.json` 的内容并进客户端配置（Claude Desktop / Cursor / 其他 MCP 客户端），改掉两个路径：
 
 ```json
 {
