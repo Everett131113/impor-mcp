@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Everett131113/impor-mcp",
+  "title": "impor-mcp",
+  "description": "Fenced Impor code execution for AI agents with enforced time, memory and output limits.",
+  "repository": {
+    "url": "https://github.com/Everett131113/impor-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "impor-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "IMPOR_ROOT",
+          "description": "Path to a local Impor runtime checkout (the directory containing impor/stability.py).",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
