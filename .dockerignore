@@ -1,0 +1,12 @@
+.git
+.gitignore
+.venv-test
+dist
+build
+*.egg-info
+__pycache__
+*.pyc
+bench
+mcp.json
+impor-root.txt
+RELEASE_NOTES_v0.1.0.md

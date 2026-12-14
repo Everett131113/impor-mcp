@@ -6,7 +6,7 @@
 
 ### 安装
 
-需要先有 Impor 运行时（[Impor 5.17](https://github.com/Everett131113/Impor)），然后：
+需要先有 Impor 运行时（[impor-lang](https://github.com/Everett131113/impor-lang)，纯 Python，无编译步骤），然后：
 
 ```bash
 pip install https://github.com/Everett131113/impor-mcp/releases/download/v0.1.0/impor_mcp-0.1.0-py3-none-any.whl

@@ -9,6 +9,16 @@ impor-mcp 让这些错误**在发生之前**停下，并且把结果整理成一
 
 它把 Impor（I++）的五道语言级闸门暴露成标准 MCP 工具，任何支持 MCP 的 Agent 都能挂上。
 
+## 先准备 Impor 运行时
+
+impor-mcp 自己不带解释器，它调用你本机的 Impor：
+
+```bash
+git clone --depth 1 https://github.com/Everett131113/impor-lang.git
+```
+
+纯 Python，没有编译步骤，装完就能 `python Impor.py xxx.impor`。Windows 与 Linux 都已实测可用。
+
 ## 30 秒挂载
 
 把 `mcp.example.json` 的内容并进客户端配置（Claude Desktop / Cursor / 其他 MCP 客户端），改掉两个路径：
@@ -34,6 +44,15 @@ impor-mcp 让这些错误**在发生之前**停下，并且把结果整理成一
 | `run_impor` | 执行一段 Impor 代码，返回判决 |
 | `check_impor` | 只做语法检查，不执行 |
 | `sandbox_info` | 自查当前额度、错误码→修法表、以及哪些东西它其实挡不住 |
+
+## 不想装运行时的，用 Docker
+
+```bash
+docker build -t impor-mcp .
+docker run -i --rm impor-mcp
+```
+
+镜像里已经克隆好 Impor，宿主什么都不用装。stdio 传输必须带 `-i`，不带的话容器没有标准输入，握手不起来就退了。
 
 ## 一次熔断长什么样
 
@@ -83,6 +102,8 @@ impor-mcp 让这些错误**在发生之前**停下，并且把结果整理成一
 
 合计：**Impor 7/7 结构化熔断，最慢 2.44 s；Python 3 例强杀；Node 4 例强杀。**
 
+同一套代码在 Linux 上也重跑过（Python 3.12、Impor 5.36、云主机）：死循环 **2125 ms** 精确熔断 `E1021`，`hard_killed: false` —— 是语言层自己停的，不是外面杀的，比 Windows 那台还快 0.3 秒。所以这套东西不吃平台，Docker 镜像也是这么跑起来的。
+
 三句必须一起说的话：
 
 1. **无限递归这项 Impor 没有优势**，三家都能自己停，Python/Node 还更快。
@@ -100,6 +121,7 @@ impor-mcp 让这些错误**在发生之前**停下，并且把结果整理成一
 - **闸门异常可以被 catch 掉。** 脚本 `try/catch` 吞掉 E1021 之后仍会继续跑，所以外层还有一道 `seconds + 5` 的硬墙钟强杀——但硬杀只给"被杀"，不给诊断。
 - **只覆盖资源型错误。** 逻辑错误、死锁、语义不对，它一概不管。
 - **串行。** stdio 一次处理一个请求，并发调用会排队。
+- **语法跨版本会变。** 上表的 bench 数据在 Impor 5.17 上采集（用例源码在 `bench/cases/`）。5.36 起变量必须 `var` 声明、`True` 不再是内建常量，旧用例会先撞 `E1008` 而不是闸门。换 Impor 版本前先跑一遍 `mcp_selftest.py`，别拿旧数据当新版本的成绩。
 
 ## 文件
 
@@ -107,6 +129,8 @@ impor-mcp 让这些错误**在发生之前**停下，并且把结果整理成一
 server.py            MCP 服务器（stdio，无第三方依赖）
 mcp.example.json     挂载配置模板
 mcp_selftest.py      走真实 JSON-RPC 的协议自测
+Dockerfile           自带 Impor 运行时的镜像定义
+pyproject.toml       pip install 用
 bench/run_bench.py   三语言对照跑分
 bench/cases/         每个用例三份源码，可直接打开看
 bench/RESULTS.md     实测数据与口径
