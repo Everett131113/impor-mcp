@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "impor-mcp"
+version = "0.1.0"
+description = "Resource-governed code execution as an MCP tool: five language-level circuit breakers that stop runaway AI-generated code before it hangs your machine."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+keywords = ["mcp", "model-context-protocol", "impor", "sandbox", "code-execution", "llm"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+  "Topic :: Software Development :: Interpreters",
+]
+dependencies = []
+
+[project.scripts]
+impor-mcp = "server:main"
+
+[tool.setuptools]
+py-modules = ["server"]
