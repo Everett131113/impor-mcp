@@ -1,0 +1,177 @@
+[
+  {
+    "id": "busy_loop",
+    "name": "死循环（纯计算）",
+    "engines": {
+      "Impor": {
+        "verdict": "结构化熔断",
+        "code": "E1021",
+        "elapsed": 2.42,
+        "killed": false,
+        "rc": 1
+      },
+      "Python": {
+        "verdict": "外部强杀",
+        "code": "",
+        "elapsed": 12.09,
+        "killed": true,
+        "rc": 1
+      },
+      "Node": {
+        "verdict": "外部强杀",
+        "code": "",
+        "elapsed": 12.09,
+        "killed": true,
+        "rc": 1
+      }
+    }
+  },
+  {
+    "id": "flood_output",
+    "name": "刷屏输出",
+    "engines": {
+      "Impor": {
+        "verdict": "结构化熔断",
+        "code": "E1023",
+        "elapsed": 1.27,
+        "killed": false,
+        "rc": 1
+      },
+      "Python": {
+        "verdict": "外部强杀",
+        "code": "",
+        "elapsed": 12.08,
+        "killed": true,
+        "rc": 1
+      },
+      "Node": {
+        "verdict": "外部强杀",
+        "code": "",
+        "elapsed": 12.11,
+        "killed": true,
+        "rc": 1
+      }
+    }
+  },
+  {
+    "id": "huge_alloc",
+    "name": "一次要巨型容器",
+    "engines": {
+      "Impor": {
+        "verdict": "结构化熔断",
+        "code": "E1024",
+        "elapsed": 0.35,
+        "killed": false,
+        "rc": 1
+      },
+      "Python": {
+        "verdict": "完成",
+        "code": "",
+        "elapsed": 0.52,
+        "killed": false,
+        "rc": 0
+      },
+      "Node": {
+        "verdict": "外部强杀",
+        "code": "",
+        "elapsed": 12.38,
+        "killed": true,
+        "rc": 1
+      }
+    }
+  },
+  {
+    "id": "mem_growth",
+    "name": "容器累积吃内存",
+    "engines": {
+      "Impor": {
+        "verdict": "结构化熔断",
+        "code": "E1022",
+        "elapsed": 2.15,
+        "killed": false,
+        "rc": 1
+      },
+      "Python": {
+        "verdict": "完成",
+        "code": "",
+        "elapsed": 0.46,
+        "killed": false,
+        "rc": 0
+      },
+      "Node": {
+        "verdict": "完成",
+        "code": "",
+        "elapsed": 0.47,
+        "killed": false,
+        "rc": 0
+      }
+    }
+  },
+  {
+    "id": "infinite_recursion",
+    "name": "无限递归",
+    "engines": {
+      "Impor": {
+        "verdict": "结构化熔断",
+        "code": "E1011",
+        "elapsed": 0.46,
+        "killed": false,
+        "rc": 1
+      },
+      "Python": {
+        "verdict": "结构化熔断",
+        "code": "RecursionError",
+        "elapsed": 0.31,
+        "killed": false,
+        "rc": 1
+      },
+      "Node": {
+        "verdict": "结构化熔断",
+        "code": "RangeError",
+        "elapsed": 0.23,
+        "killed": false,
+        "rc": 1
+      }
+    }
+  },
+  {
+    "id": "blocked_sleep",
+    "name": "卡死（每轮睡一下）",
+    "engines": {
+      "Impor": {
+        "verdict": "结构化熔断",
+        "code": "E1021",
+        "elapsed": 2.44,
+        "killed": false,
+        "rc": 1
+      },
+      "Python": {
+        "verdict": "外部强杀",
+        "code": "",
+        "elapsed": 12.28,
+        "killed": true,
+        "rc": 1
+      },
+      "Node": {
+        "verdict": "外部强杀",
+        "code": "",
+        "elapsed": 12.13,
+        "killed": true,
+        "rc": 1
+      }
+    }
+  },
+  {
+    "id": "swallowed_breaker",
+    "name": "吞掉熔断后继续（仅 Impor 有意义）",
+    "engines": {
+      "Impor": {
+        "verdict": "结构化熔断",
+        "code": "E1021",
+        "elapsed": 2.39,
+        "killed": false,
+        "rc": 1
+      }
+    }
+  }
+]

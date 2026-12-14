@@ -1,0 +1,4 @@
+var i = 0
+while true
+    sleep(0.05)
+    set i = i + 1

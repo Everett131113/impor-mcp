@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "impor": {
+      "command": "python",
+      "args": ["/absolute/path/to/impor-mcp/server.py"],
+      "env": {
+        "IMPOR_ROOT": "/absolute/path/to/Impor"
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+var a = arrfill(50000000, 0)
+print(len(a))

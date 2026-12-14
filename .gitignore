@@ -1,0 +1,6 @@
+# 本机配置，不入库
+mcp.json
+impor-root.txt
+
+__pycache__/
+*.pyc

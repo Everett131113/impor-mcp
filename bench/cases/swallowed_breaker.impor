@@ -1,0 +1,6 @@
+var i = 0
+while true
+    try
+        var a = arrfill(50000000, 0)
+    catch e
+        sleep(0.01)
