@@ -54,6 +54,8 @@ docker run -i --rm impor-mcp
 
 镜像里已经克隆好 Impor，宿主什么都不用装。stdio 传输必须带 `-i`，不带的话容器没有标准输入，握手不起来就退了。
 
+这个 Dockerfile 的每条命令都在真实 Linux 上逐条执行验证过：21 MB tarball 下载 → 解压出的目录名确实是 `impor-lang-main` → 移到 `/opt/impor` → 只留 `server.py` 在 `/app` → 起来后正常熔断 `E1021`。**但 `docker build` 本身没跑成功过**：我们手上唯一的 Docker 环境是嵌套容器，`unshare` 被内核拒绝。所以「镜像能构建」这一条还没有实测背书，你自己 build 一次才算数。
+
 ## 一次熔断长什么样
 
 真实返回（死循环，`agent` 档）：
