@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "impor-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Resource-governed code execution as an MCP tool: five language-level circuit breakers that stop runaway AI-generated code before it hangs your machine."
 readme = "README.md"
 license = { file = "LICENSE" }

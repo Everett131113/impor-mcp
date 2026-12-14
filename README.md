@@ -1,5 +1,7 @@
 # impor-mcp
 
+<!-- mcp-name: io.github.Everett131113/impor-mcp -->
+
 [![PyPI](https://img.shields.io/pypi/v/impor-mcp.svg)](https://pypi.org/project/impor-mcp/)
 [![Python versions](https://img.shields.io/pypi/pyversions/impor-mcp.svg)](https://pypi.org/project/impor-mcp/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
